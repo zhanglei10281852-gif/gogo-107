@@ -81,9 +81,7 @@ func Triangulate(points []geom.Point) (*Mesh, error) {
 		return nil, fmt.Errorf("point %d repeats point %d", second+1, first+1)
 	}
 	if geom.AllCollinear(points) {
-		// Points on one line have no triangles between them, which is a fact about the
-		// input rather than something to fail over, so the mesh comes back empty.
-		return &Mesh{Points: append([]geom.Point(nil), points...)}, nil
+		return nil, fmt.Errorf("all %d points lie on one line, so they have no triangulation", len(points))
 	}
 	seed, err := seedTriangle(points)
 	if err != nil {
